@@ -1,0 +1,639 @@
+
+:root {
+    --nav-top-bg: #142653;       
+    --accent-green: #00c164;     
+    --text-white: #ffffff;
+    --font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: #f4f4f4;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease-in-out;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/*1. HEADER BASE */
+.site-header {
+    width: 100%;
+    z-index: 1000;
+    position: relative;
+}
+ /* TOP BAR */
+
+.top-bar {
+    background-color: var(--nav-top-bg);
+    padding: 16px 0;
+    /* The green accent line separates top bar and nav bar directly */
+    border-bottom: 4px solid var(--accent-green);
+}
+
+.top-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+}
+.logo img {
+    max-width: 290px;
+    height: auto;
+    display: block;
+}
+
+/* Top Center Text */
+.top-center-text {
+    color: var(--text-white);
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 20px; /* Slight offset if needed */
+}
+
+.top-center-text strong {
+    font-weight: 700;
+}
+
+.top-center-text .arrow {
+    font-size: 20px;
+    line-height: 1;
+    margin-left: 2px;
+}
+
+.top-bar-arrow {
+    vertical-align: middle;
+    margin-left: 8px;
+    margin-top: -2px;
+}
+
+/* Right Buttons */
+.top-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn {
+    padding: 12px 18px;
+    font-size: 14.5px;
+    font-weight: 600;
+    border-radius: 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-white);
+    border: 1px solid var(--text-white);
+}
+
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-green {
+    background-color: var(--accent-green);
+    color: var(--text-white);
+    border: none; 
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.btn-green:hover {
+    background-color: #00ad58;
+}
+
+ 
+  /* 3. MAIN NAVIGATION BAR */
+
+.main-nav-bar {
+    background-color: var(--nav-main-bg);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.main-nav-bar.is-sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 1001;
+    animation: slideDown 0.3s ease-out forwards;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    height: 48px;
+}
+
+.main-navigation {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 32px; 
+}
+
+.nav-menu > .menu-item {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.nav-menu > .menu-item > a {
+    color: var(--text-white);
+    font-size: 15px;
+    font-weight: 400; 
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    letter-spacing: 0.3px;
+}
+
+/* Dropdown Arrow (SVG) */
+.dropdown-arrow {
+    display: inline-block;
+    margin-left: 7px;
+    vertical-align: middle;
+    transition: transform 0.2s ease, color 0.2s ease;
+    color: var(--text-white);
+}
+
+.menu-item:hover .dropdown-arrow {
+    transform: rotate(180deg);
+    color: silver;
+}
+
+/* Hover Effect  */
+.nav-menu > .menu-item > a::after {
+    content: '';
+    position: absolute;
+    bottom: 8px; 
+    left: 0;
+    width: 100%;
+    height: 2px; 
+    background-color: var(--text-white);
+    transform: scaleX(0);
+    transform-origin: left; 
+    transition: transform 0.25s ease;
+}
+
+.nav-menu > .menu-item:hover > a::after {
+    transform: scaleX(1);
+}
+
+.nav-menu > .menu-item:hover > a {
+    opacity: 1; 
+}
+
+/* Flag Icon */
+.flag-icon {
+    width: 16px;
+    height: auto;
+    margin-right: 6px;
+    border-radius: 1px;
+}
+
+ 
+  /* DROPDOWN STYLE */
+.sub-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    min-width: 260px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    z-index: 1000;
+}
+
+.menu-item.has-dropdown:hover .sub-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Mega Menu Grid */
+.sub-menu.mega-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-width: 600px;
+}
+
+.sub-menu li {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.sub-menu.mega-menu li:nth-child(odd) {
+    border-right: 1px solid #f0f0f0;
+}
+
+/* Remove bottom borders for the last row in mega menu */
+.sub-menu.mega-menu li:nth-last-child(1),
+.sub-menu.mega-menu li:nth-last-child(2) {
+    border-bottom: none;
+}
+
+/* Default standard sub menu last child */
+.sub-menu:not(.mega-menu) li:last-child {
+    border-bottom: none;
+}
+
+.sub-menu a {
+    display: block;
+    padding: 14px 22px;
+    color: #222222;
+    font-size: 14.5px;
+    font-weight: 400;
+}
+
+.sub-menu a:hover {
+    color: #ffffff;
+    background-color: var(--nav-main-bg);
+    padding-left: 28px; 
+}
+
+ /* ACCORDION DROPDOWN STYLES (Consultation Office Locations) */
+ 
+.sub-menu.accordion-menu {
+    min-width: 290px;
+    padding: 0;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-header {
+    padding: 12px 20px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #111;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.accordion-header:hover {
+    background-color: var(--nav-main-bg);
+    color: #ffffff;
+}
+
+.accordion-item.is-active .accordion-header {
+    background-color: var(--nav-main-bg);
+    color: #ffffff;
+}
+
+.accordion-icon {
+    font-size: 10px;
+}
+
+.accordion-content {
+    display: none;
+    max-height: 250px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Custom Scrollbar for Accordion Content */
+.accordion-content::-webkit-scrollbar {
+    width: 6px;
+}
+.accordion-content::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+}
+.accordion-content::-webkit-scrollbar-thumb {
+    background: #888; 
+    border-radius: 3px;
+}
+.accordion-content::-webkit-scrollbar-thumb:hover {
+    background: #555; 
+}
+
+.accordion-content li {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.accordion-content li:last-child {
+    border-bottom: none;
+}
+
+/* Override standard sub-menu a styling for accordion content */
+.accordion-content a {
+    padding: 10px 20px !important;
+    font-size: 14px !important;
+    color: #333 !important;
+    background-color: #fff !important;
+}
+.accordion-content a:hover {
+    background-color: var(--nav-main-bg) !important;
+    color: #ffffff !important;
+}
+
+/* 
+ * 6. MOBILE MENU TOGGLE 
+ */
+.mobile-menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    outline: none;
+}
+
+.hamburger-icon, .close-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-white);
+}
+
+.close-icon {
+    display: none;
+}
+
+.mobile-menu-toggle.is-active .hamburger-icon {
+    display: none;
+}
+
+.mobile-menu-toggle.is-active .close-icon {
+    display: flex;
+}
+
+/* 
+ * 7. RESPONSIVE QUERIES
+ */
+
+@media (max-width: 1300px) {
+    .nav-menu {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .top-center-text {
+        font-size: 16px;
+    }
+    .btn {
+        padding: 10px 14px;
+        font-size: 13.5px;
+    }
+}
+
+@media (max-width: 991px) {
+    .top-bar {
+        padding: 12px 0; 
+    }
+
+    .top-bar-inner {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+    
+    .logo {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        padding: 0 40px; 
+    }
+
+    .logo img {
+        max-width: 100%;
+        width: 260px;
+    }
+
+    .mobile-menu-toggle {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+        z-index: 100;
+    }
+
+    .mobile-phone-icon {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        background-color: #00b67a;
+        border-radius: 50%;
+        z-index: 100;
+        text-decoration: none;
+    }
+    .mobile-phone-icon:hover {
+        background-color: #00ad58;
+    }
+
+    .top-center-text, .top-buttons {
+        display: none;
+    }
+    
+    .main-nav-bar {
+        background-color: transparent;
+        height: 0;
+    }
+
+    .main-navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #1b2845; 
+        display: none;
+        height: 100vh; 
+        padding-bottom: 100px;
+        overflow-y: auto;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        height: auto;
+        align-items: flex-start;
+        gap: 0;
+        width: 100%;
+    }
+
+    .nav-menu > .menu-item {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid rgba(255,255,255,0.06); 
+    }
+
+    .nav-menu > .menu-item > a {
+        width: 100%;
+        padding: 16px 20px; 
+        justify-content: space-between;
+        font-size: 16px; 
+        font-weight: 500; 
+    }
+
+    .nav-menu > .menu-item > a::after {
+        display: none;
+    }
+    
+    .menu-item.has-dropdown.is-open > a .dropdown-arrow {
+        transform: rotate(180deg);
+    }
+
+    .sub-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border-top: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+        background-color: #233253; 
+    }
+
+    .sub-menu li {
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        border-right: none;
+    }
+    
+    .sub-menu:not(.mega-menu) li:last-child {
+        border-bottom: 1px solid rgba(255,255,255,0.04); 
+    }
+
+    .sub-menu.mega-menu {
+        min-width: 0;
+        display: none; 
+    }
+    
+    .sub-menu.mega-menu li:nth-child(odd) {
+        border-right: none;
+    }
+
+    .sub-menu a {
+        padding: 14px 20px 14px 40px; 
+        color: #ffffff;
+        font-size: 15px;
+    }
+    
+    .sub-menu a:hover {
+        background-color: transparent;
+        padding-left: 40px;
+    }
+    
+    .sub-menu.accordion-menu {
+        display: none;
+        background-color: transparent;
+    }
+
+    .sub-menu.accordion-menu .accordion-header {
+        background-color: #1b2845; 
+        color: #ffffff;
+        padding: 14px 20px 14px 40px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    
+    .sub-menu.accordion-menu .accordion-header:hover {
+        background-color: #1b2845;
+    }
+
+    .sub-menu.accordion-menu .accordion-item.is-active .accordion-header {
+        background-color: #1b2845;
+    }
+
+    .sub-menu.accordion-menu .accordion-item {
+        border-bottom: none;
+    }
+
+    .sub-menu.accordion-menu .accordion-content {
+        background-color: #233253; 
+        border-bottom: none;
+    }
+
+    .sub-menu.accordion-menu .accordion-content li {
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .sub-menu.accordion-menu .accordion-content a {
+        background-color: transparent !important;
+        color: #ffffff !important;
+        padding: 14px 20px 14px 40px !important; 
+    }
+
+    .sub-menu.accordion-menu .accordion-content a:hover {
+        background-color: transparent !important;
+        padding-left: 40px !important;
+    }
+}
+
